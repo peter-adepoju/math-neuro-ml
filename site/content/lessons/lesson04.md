@@ -13,8 +13,6 @@ summary: "What a matrix does to a vector: matrix–vector and matrix–matrix pr
 - How matrices translate between neural and behavioural (or stimulus) space, tested on real recordings from mouse visual cortex
 :::
 
-**Before you start.** This reading is the mathematical companion to the Lesson 4 teaching notebook. You need Lessons 1–3: vectors, norms and basis vectors; the dot product and its geometry; and matrices as tables, with the transpose and the (row = target, column = source) convention for weights. Lesson 3 treated a matrix as a table of data. This lesson treats it as a *machine* that acts on vectors. Boxes headed *Why it is true* hold short derivations: you can skip them on a first read.
-
 | Symbol | Meaning |
 |---|---|
 | $\mathbf{A}\in\mathbb{R}^{m\times n}$ | a matrix with $m$ rows and $n$ columns |
@@ -443,8 +441,6 @@ $(\mathbf{D}\mathbf{E})^{-1}\mathbf{D}$ is exact for the *model*, not optimal fo
 - Cosine tuning is the affine map $\mathbf{r}=\mathbf{b}+\mathbf{E}\mathbf{d}$ of rank 2. A decoder $\mathbf{D}$ is faithful when $\mathbf{D}\mathbf{E}=\mathbf{I}$. For the population vector, $\mathbf{D}\mathbf{E}=\mathbf{I}$ plus a term set by the doubled preferred directions. For real V1 contrast tuning, separate projections give off-diagonal leaks; inverting $\mathbf{D}\mathbf{E}$ removes the leak but amplifies noise.
 
 ## Exercises
-
-These pen-and-paper exercises complement the coding exercises in the exercise notebook. Try each one before opening its answer.
 
 ::: exercise
 Compute $\begin{pmatrix}1&2\\3&4\\0&-1\end{pmatrix}\begin{pmatrix}2\\-1\end{pmatrix}$ with the row view and with the column view.

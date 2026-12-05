@@ -13,8 +13,6 @@ summary: "What happens when a matrix is applied again and again: eigenvectors an
 - How to fit a dynamics matrix to real motor-cortex activity, read its eigenvalues, and check them against controls
 :::
 
-**Before you start.** This reading is the mathematical companion to the Lesson 6 teaching notebook. You need Lessons 2–5: dot products, length and orthogonality (Lesson 2), symmetric matrices and transposes (Lesson 3), matrix products, determinants, inverses and rotation matrices (Lesson 4), and least squares (Lesson 5). One section uses complex numbers $a+ib$ with $i^2=-1$; everything you need is restated there. Boxes headed *Why it is true* hold short derivations: you can skip them on a first read.
-
 | Symbol | Meaning |
 |---|---|
 | $\mathbf{A}\mathbf{v}=\lambda\mathbf{v}$ | $\mathbf{v}\neq\mathbf{0}$ is an eigenvector of $\mathbf{A}$ with eigenvalue $\lambda$ |
@@ -401,8 +399,6 @@ A high one-step $R^2$ proves little for smooth signals: persistence alone scores
 - Fitted to real motor cortex, a $20\times20$ linear model is stable ($\rho=0.93$) with slowly rotating modes, but its timescales depend strongly on smoothing: always compare with controls.
 
 ## Exercises
-
-These are pen-and-paper exercises that complement the coding exercises in the exercise notebook. Try each one before opening the answer.
 
 ::: exercise
 Find the eigenvalues and eigenvectors of $\begin{pmatrix}5&2\\2&2\end{pmatrix}$. Check the trace and determinant, and check that the eigenvectors are orthogonal. Why must they be?

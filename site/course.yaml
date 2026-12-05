@@ -32,7 +32,8 @@ staff:
 
 # The course project brief, as a Google Doc owned by the instructor. Release it by sharing that Doc with a learner in
 # Drive; close it again by removing them. Google enforces the gate, so the brief never sits in this public repository.
-project_doc_url: ""
+# The link is not a secret: without being shared, Google shows a learner "Request access" and nothing else.
+project_doc_url: "https://docs.google.com/document/d/1gfaaSbhSiXgVfn56nvraHilnJffMBiUj8Ff01BZ6Wog/edit"
 
 instructor:
   name: "Peter Adepoju"

@@ -10,8 +10,6 @@ summary: "Two variables at once: state vectors and linear systems, phase planes 
 - Fit a two-variable model to a recording, interpret its eigenvalues, and test it on data it was not fitted to
 :::
 
-**Before you start.** This reading is the mathematical companion to the Lesson 23 teaching notebook. You need Lesson 6 (eigenvalues, continuous-time stability), Lesson 14 (partial derivatives, gradients, Taylor expansion in several variables), Lesson 8 (sigmoids) and Lessons 21 and 22 (relaxation equations, Euler, the LIF). Boxes headed *Why it is true* hold short derivations: you can skip them on a first read.
-
 | Symbol | Meaning |
 |---|---|
 | $\mathbf x\in\mathbb R^n$, $\dot{\mathbf x}=\mathbf F(\mathbf x)$ | a state vector and its rate of change |
@@ -143,8 +141,6 @@ The exercise notebook applies a model-free linearity test (the on and off respon
 - A fitted two-variable model explains a sag and predicts a rebound; on/off asymmetry proves nonlinearity.
 
 ## Exercises
-
-These are pen-and-paper exercises that complement the coding exercises in the exercise notebook. Try each one before opening the answer.
 
 ::: exercise
 Find the eigenvalues of $A=\begin{pmatrix}-2&0\\0&-0.5\end{pmatrix}$ and describe the solutions of $\dot{\mathbf x}=A\mathbf x$.

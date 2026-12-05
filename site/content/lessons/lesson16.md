@@ -11,8 +11,6 @@ summary: "The language of chance: events as Boolean arrays, the axioms and the r
 - Choose a decision threshold on training trials and report its trade-off honestly on test trials
 :::
 
-**Before you start.** This reading is the mathematical companion to the Lesson 16 teaching notebook. You need only Python's Boolean arrays (Lesson 3: masks and indexing) and the habit of stating shapes and axes. Boxes headed *Why it is true* hold short derivations: you can skip them on a first read.
-
 | Symbol | Meaning |
 |---|---|
 | $\Omega$ | the sample space: the set of all possible outcomes of one trial |
@@ -250,8 +248,6 @@ One session and one time window; summing spikes weights all neurons equally; a r
 - Thresholds trade hits for false alarms: choose on training trials, report on test trials, and state the tie rule.
 
 ## Exercises
-
-These are pen-and-paper exercises that complement the coding exercises in the exercise notebook. Try each one before opening the answer.
 
 ::: exercise
 $P(A)=0.4$, $P(B)=0.5$ and $P(A\cup B)=0.7$. Find $P(A\cap B)$, $P(A\mid B)$ and $P(B\mid A)$. Are $A$ and $B$ independent?

@@ -11,8 +11,6 @@ summary: "Adding up small changes: antiderivatives and the definite integral as 
 - How integrating wheel velocity recovers wheel position, and why integrating decoded velocity makes a brain–computer-interface cursor drift
 :::
 
-**Before you start.** This reading is the mathematical companion to the Lesson 13 teaching notebook. You need Lesson 9 (derivatives and their rules, differences of samples) and Lesson 11 (Taylor approximation). Boxes headed *Why it is true* hold short derivations: you can skip them on a first read.
-
 | Symbol | Meaning |
 |---|---|
 | $\int f(x)\,dx=F(x)+C$ | an antiderivative (indefinite integral): $F'=f$ |
@@ -222,8 +220,6 @@ The bias arises from non-stationarity: on the training trials the decoder's erro
 - Integrated recorded velocity reproduces the wheel's position; integrated decoded velocity drifts by about $\lvert\text{bias}\rvert\times T$.
 
 ## Exercises
-
-These are pen-and-paper exercises that complement the coding exercises in the exercise notebook. Try each one before opening the answer.
 
 ::: exercise
 Compute $\int_0^2(3x^2-2x+1)\,dx$.

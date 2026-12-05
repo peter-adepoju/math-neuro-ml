@@ -11,8 +11,6 @@ summary: "Slopes in many directions: functions of several variables, partial der
 - How a visual neuron's response to two contrasts is a surface whose gradient and curvature can be read from data, and how partial derivatives combine into a directional derivative
 :::
 
-**Before you start.** This reading is the mathematical companion to the Lesson 14 teaching notebook. You need Lesson 2 (dot products and angles), Lesson 6 (eigenvalues of symmetric matrices), Lesson 9 (derivatives, the linear approximation, central differences) and Lesson 11 (second derivatives, curvature, Taylor approximation). Boxes headed *Why it is true* hold short derivations: you can skip them on a first read.
-
 | Symbol | Meaning |
 |---|---|
 | $f(\mathbf{x})$, $\mathbf{x}\in\mathbb{R}^d$ | a function of $d$ variables |
@@ -208,8 +206,6 @@ One neuron; some stimuli have only 5–7 trials, so second differences on this c
 - A V1 neuron's contrast response is a surface: data and model agree on its gradient direction (the opposite side of space) but disagree on its curvature (the data saturate). Directional derivatives combine the partials; the remainder is a mixed second derivative.
 
 ## Exercises
-
-These are pen-and-paper exercises that complement the coding exercises in the exercise notebook. Try each one before opening the answer.
 
 ::: exercise
 For $f(x,y)=3x^2y-y^3$, find $\partial f/\partial x$ and $\partial f/\partial y$, and evaluate them at $(1,\ 2)$.

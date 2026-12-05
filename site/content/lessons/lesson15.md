@@ -11,8 +11,6 @@ summary: "Gradient descent with many parameters: a vector optimiser you can trus
 - Regularisation and validation monitoring: optimisation, prediction and scientific conclusions are separate questions
 :::
 
-**Before you start.** This reading is the mathematical companion to the Lesson 15 teaching notebook. You need Lesson 6 (eigendecomposition of symmetric matrices), Lessons 11 and 12 (curvature, one-dimensional gradient descent, stopping rules) and Lesson 14 (gradients, Hessians, units). Boxes headed *Why it is true* hold short derivations: you can skip them on a first read.
-
 | Symbol | Meaning |
 |---|---|
 | $L:\mathbb{R}^p\to\mathbb{R}$ | the objective (loss) being minimised |
@@ -249,8 +247,6 @@ This is one session and a linear decoder of a single time bin. Splits in recordi
 - Regularisation and early stopping are chosen on validation data; optimisation, prediction and science are separate questions.
 
 ## Exercises
-
-These are pen-and-paper exercises that complement the coding exercises in the exercise notebook. Try each one before opening the answer.
 
 ::: exercise
 For $\mathbf H=\operatorname{diag}(2,\ 8)$, $\eta=0.1$ and $\mathbf e_0=(1,\ 1)$, compute $\mathbf e_1$ and $\mathbf e_2$.

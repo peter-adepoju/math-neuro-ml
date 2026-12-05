@@ -11,8 +11,6 @@ summary: "Attaching numbers to chance: PMFs, densities and CDFs, expectation and
 - Quantify sampling variability: the standard error of a mean and the spread of estimated CVs and Fano factors
 :::
 
-**Before you start.** This reading is the mathematical companion to the Lesson 17 teaching notebook. You need Lesson 16 (events, conditional probability), Lesson 13 (integrals, the Fundamental Theorem) and Lesson 7 (covariance matrices). Boxes headed *Why it is true* hold short derivations: you can skip them on a first read.
-
 | Symbol | Meaning |
 |---|---|
 | $X$, $x$ | a random variable; a value it can take |
@@ -229,8 +227,6 @@ One session, one window, neurons with a mean below 1 excluded, and trials spread
 - Statistics vary across experiments: $\operatorname{SE}=\sigma/\sqrt n$, and estimated CVs and FFs have wide spreads at small $n$.
 
 ## Exercises
-
-These are pen-and-paper exercises that complement the coding exercises in the exercise notebook. Try each one before opening the answer.
 
 ::: exercise
 $X$ takes the values 0, 1, 2, 3 with probabilities 0.1, 0.3, 0.4, 0.2. Find $F$, the median, $\mathbb{E}[X]$, $\operatorname{Var}(X)$ and $\operatorname{SD}(X)$.

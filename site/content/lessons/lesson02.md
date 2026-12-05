@@ -12,8 +12,6 @@ summary: "The dot product as a neuron's weighted input, a measure of alignment a
 - How projections measure a real visual neuron's weights, and how projecting a population response back decodes the stimulus
 :::
 
-**Before you start.** This reading is the mathematical companion to the Lesson 2 teaching notebook. You need only what Lesson 1 gave you: a vector as an ordered list of numbers $\mathbf{v}=(v_1,\dots,v_n)$, the norm $\lVert \mathbf{v} \rVert=\sqrt{v_1^2+\cdots+v_n^2}$, the unit vector $\hat{\mathbf{v}}=\mathbf{v}/\lVert \mathbf{v} \rVert$, and vector addition and scaling. Boxes headed *Why it is true* hold short derivations: you can skip them on a first read.
-
 | Symbol | Meaning |
 |---|---|
 | $\mathbf{u}, \mathbf{v}, \mathbf{x}, \mathbf{w}$ | vectors (bold lower case), all with $n$ coordinates |
@@ -695,8 +693,6 @@ These decoders use *averages* over the trials of each stimulus; a single trial i
 - On a full grid of stimuli the centred stimulus vectors are orthogonal, so two projections fit a neuron's weights. Mouse VISp neurons weight the opposite (contralateral) side, and projecting a population response onto those weights decodes the contrast, except along a direction the neurons barely use.
 
 ## Exercises
-
-These pen-and-paper exercises complement the coding exercises in the exercise notebook. Try each one before opening its answer.
 
 ::: exercise
 For $\mathbf{u}=(2,\ -1,\ 3)$ and $\mathbf{v}=(4,\ 0,\ -2)$, compute $\mathbf{u}\cdot\mathbf{v}$, both norms, and the angle between them.

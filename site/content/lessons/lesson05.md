@@ -14,8 +14,6 @@ summary: "Running a matrix backwards: solving linear systems, rank and condition
 - How a least-squares decoder of real motor-cortex activity compares with the projection decoder of Lessons 2 and 4
 :::
 
-**Before you start.** This reading is the mathematical companion to the Lesson 5 teaching notebook. You need Lessons 1–4: dot products and projection onto a line (Lesson 2), data matrices with one observation per row (Lesson 3), and matrix products, rank, determinants and inverses (Lesson 4). Lesson 4 used a matrix to compute outputs from inputs. This lesson runs it backwards: from what we measured to what produced it. Boxes headed *Why it is true* hold short derivations: you can skip them on a first read.
-
 | Symbol | Meaning |
 |---|---|
 | $\mathbf{A}\mathbf{x}=\mathbf{b}$ | a linear system: $\mathbf{A}$ and $\mathbf{b}$ known, $\mathbf{x}$ unknown |
@@ -445,8 +443,6 @@ Neighbouring 50 ms bins are strongly correlated, so 8550 training bins carry far
 - On real mouse motor cortex, a least-squares decoder of wheel velocity reaches a test $R^2$ of $0.75$ from one 50 ms bin and $0.78$ with 100 ms of activity; the projection decoder's scale is badly off ($R^2=-1.09$).
 
 ## Exercises
-
-These are pen-and-paper exercises that complement the coding exercises in the exercise notebook. Try each one before opening the answer.
 
 ::: exercise
 Solve by elimination: $x+y+z=6$, $2x+3y+z=11$, $x+2y+3z=14$.

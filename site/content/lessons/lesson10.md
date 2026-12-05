@@ -12,8 +12,6 @@ summary: "How a change travels through a network: the chain rule, computation gr
 - How a hand-written backward pass trains a network to decode wheel velocity from mouse motor cortex, and what input gradients reveal about it
 :::
 
-**Before you start.** This reading is the mathematical companion to the Lesson 10 teaching notebook. You need Lesson 9 (derivatives, the linear approximation, activation derivatives and central differences), matrix products, transposes and outer products (Lessons 3–4), and the spectral radius (Lesson 6). Boxes headed *Why it is true* hold short derivations: you can skip them on a first read.
-
 | Symbol | Meaning |
 |---|---|
 | $f\circ g$ | composition, $f(g(x))$ |
@@ -255,8 +253,6 @@ One architecture, one learning rate and one split; the test trials were used to 
 - On real mouse motor-cortex data, a hand-written backpropagation trains a decoder. Its input gradients largely mirror the linear weights, and a one-layer tanh network does not beat linear decoding.
 
 ## Exercises
-
-These are pen-and-paper exercises that complement the coding exercises in the exercise notebook. Try each one before opening the answer.
 
 ::: exercise
 Differentiate: (a) $(3x^2+1)^5$; (b) $e^{-x^2/2}$; (c) $\ln(\cos x)$; (d) $\sigma(\sigma(x))$.

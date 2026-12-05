@@ -10,8 +10,6 @@ summary: "Three models for neural data: the binomial for yes/no trials, the Pois
 - Check a fitted model against simulations of itself, and read the result
 :::
 
-**Before you start.** This reading is the mathematical companion to the Lesson 18 teaching notebook. You need Lesson 17 (PMF, PDF, expectation, variance of sums, Fano factor) and Lesson 11 (derivatives at a maximum, Taylor expansion). Boxes headed *Why it is true* hold short derivations: you can skip them on a first read.
-
 | Model | PMF or PDF | Mean | Variance | Arises from |
 |---|---|---|---|---|
 | Bernoulli($p$) | $P(1)=p$ | $p$ | $p(1-p)$ | one yes/no trial |
@@ -190,8 +188,6 @@ Choices are pooled over the session, turn trials only, with no smooth psychometr
 - Check fits by simulating the fitted model at the same sample size; real spike counts fail the Poisson in both directions.
 
 ## Exercises
-
-These are pen-and-paper exercises that complement the coding exercises in the exercise notebook. Try each one before opening the answer.
 
 ::: exercise
 $K\sim\text{Binomial}(5,\ 0.2)$. Find $P(K=0)$, $P(K=1)$, $\mathbb{E}[K]$ and $\operatorname{Var}(K)$.

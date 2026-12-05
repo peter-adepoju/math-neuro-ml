@@ -11,8 +11,6 @@ summary: "Valleys, peaks and flat directions: critical points and the first-deri
 - How the curvature of a real neuron's tuning-curve loss predicts (and fails to predict) how well its parameters are determined
 :::
 
-**Before you start.** This reading is the mathematical companion to the Lesson 11 teaching notebook. You need Lesson 9 (derivatives, the linear approximation, central differences), Lesson 8 (bisection, the saturating speed-tuning fit), Lesson 5 (least squares, collinearity, the condition number) and Lesson 6 (eigenvalues and eigenvectors of symmetric matrices). Boxes headed *Why it is true* hold short derivations: you can skip them on a first read.
-
 | Symbol | Meaning |
 |---|---|
 | $x^*$ | a critical point: $f'(x^*)=0$ |
@@ -264,8 +262,6 @@ One neuron and one model; second derivatives by finite differences with a fixed 
 - For a mouse motor-cortex neuron's speed response, amplitude and speed scale trade off along a long flat valley. Curvature predicts the uncertainty of $r_0$ well but underestimates that of $A$ and $s_0$ about five-fold, because the bins are correlated and the informative fast turns are rare.
 
 ## Exercises
-
-These are pen-and-paper exercises that complement the coding exercises in the exercise notebook. Try each one before opening the answer.
 
 ::: exercise
 Find and classify all critical points of $f(x)=2x^3-9x^2+12x$, using both tests.
