@@ -11,17 +11,28 @@ repo: "peter-adepoju/math-neuro-ml"
 branch: "main"
 site_url: "https://peter-adepoju.github.io/math-neuro-ml/"
 
-# Learner accounts (Supabase). Paste the Project URL and the anon public key from Supabase:
-# Project Settings -> API. Both are safe to publish; the database rules in site/supabase/schema.sql protect the data.
-# While these are empty, the site works without accounts and progress is kept in each learner's browser.
-# Google sign-in client id for saving notebooks to learners' own Google Drive (public; leave empty to hide the option).
-# Google Cloud console -> APIs & Services -> Credentials -> OAuth client (Web). Needs the Drive API switched on and
-# https://peter-adepoju.github.io under Authorised JavaScript origins.
+# Learner accounts. There is no course database: a learner signs in with Google, and everything the site keeps for
+# them -- the lessons they complete, their self-check answers and their notebook -- is a file in that learner's OWN
+# Google Drive, in a folder called "MAMBA notebook". The course holds no copy. While google_client_id is empty the
+# site runs signed-out and progress stays in each learner's browser.
+#
+# google_client_id is public. Google Cloud console -> APIs & Services -> Credentials -> OAuth client (Web). Needs the
+# Drive API switched on and https://peter-adepoju.github.io under Authorised JavaScript origins. The site asks each
+# learner only for the "drive.file" scope, so it can see the files it made for them and nothing else in their Drive.
 google_client_id: "540784048317-8r4gdjgh57ojq71hh07sg85esq7r8dct.apps.googleusercontent.com"
 
-supabase:
-  url: "https://znmpvbzsuwalkiushazg.supabase.co"
-  anon_key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpubXB2YnpzdXdhbGtpdXNoYXpnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI4NTI0NjIsImV4cCI6MjEwODQyODQ2Mn0.a4H_MtnIE-H4sEeBcxTYq-QiPvfdZKMuWBjLXv_C8OE"
+# The address learners send their progress to from the "My progress" page. Sending shares one file -- their own
+# progress record -- with this Google account, and they can stop sharing at any time.
+tutor_email: "petera@aims.ac.za"
+
+# Google accounts that see the instructor dashboard. This decides what the site SHOWS, not what Google allows: the
+# only records a staff account can read are the files learners have chosen to share with it.
+staff:
+  - "petera@aims.ac.za"
+
+# The course project brief, as a Google Doc owned by the instructor. Release it by sharing that Doc with a learner in
+# Drive; close it again by removing them. Google enforces the gate, so the brief never sits in this public repository.
+project_doc_url: ""
 
 instructor:
   name: "Peter Adepoju"
@@ -58,10 +69,10 @@ prerequisites:
   - "No previous course in linear algebra, calculus, probability or differential equations."
 
 faq:
-  - ["Do I need to install anything?", "No. Every notebook opens in Google Colab, which runs Python in your browser. You need a Google account and an internet connection."]
+  - ["Do I need to install anything?", "No. Every notebook opens in Google Colab, which runs Python in your browser. You need a Google account and an internet connection. The same Google account signs you in to the course website, where your progress is saved to your own Drive."]
   - ["How is each lesson organised?", "Each lesson has an illustrated reading with interactive figures, short self-check questions, pen-and-paper exercises with answers, a teaching notebook that runs every example, and an exercise notebook with graded tasks."]
   - ["Where does the data come from?", "From openly licensed recordings: Neuropixels recordings of mice doing a visual decision task (Steinmetz et al., 2019, released into the public domain) and whole-cell recordings of single neurons distributed with pyABF (MIT licence)."]
-  - ["Is my progress saved?", "Everything is open to read without an account. Sign in to save the lessons you complete and your self-check answers to your account, so they follow you to any device, and to see the marks your tutor records. Without an account, progress is kept in this browser only."]
+  - ["Is my progress saved?", "Everything is open to read without an account. Sign in with Google and the lessons you complete, your self-check answers and your notebook are saved to your own Google Drive, so they follow you to any device. The course has no database and keeps no copy: your records are files you own, in a folder called \"MAMBA notebook\". Without signing in, progress is kept in this browser only."]
   - ["Can I use the materials in my own teaching?", "Please ask the course creator, Peter Adepoju, and credit the course and its data sources."]
 
 parts:

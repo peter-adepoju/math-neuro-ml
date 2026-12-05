@@ -41,12 +41,14 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script>window.MAMBA = {root: "{{ root }}", lessons: {{ lessons | map(attribute='slug') | list | tojson }}, ready: {{ lessons | selectattr('ready') | map(attribute='slug') | list | tojson }},
   quizCounts: {{ quiz_counts | tojson }},
-  titles: { {% for l in lessons %}{{ l.slug | tojson }}: {{ ('Lesson %d: %s' % (l.n, l.title)) | tojson }}{% if not loop.last %}, {% endif %}{% endfor %} }{% if accounts %}, sb: {url: {{ C.supabase.url | tojson }}, key: {{ C.supabase.anon_key | tojson }} }{% endif %} };</script>
+  titles: { {% for l in lessons %}{{ l.slug | tojson }}: {{ ('Lesson %d: %s' % (l.n, l.title)) | tojson }}{% if not loop.last %}, {% endif %}{% endfor %} },
+  staff: {{ (C.staff or []) | tojson }}, tutorEmail: {{ (C.tutor_email or "") | tojson }}, projectDoc: {{ (C.project_doc_url or "") | tojson }} };
+window.MAMBA_GOOGLE = {{ (C.google_client_id or "") | tojson }};</script>
 <script defer src="{{ root }}static/js/site.js"></script>
 <script defer src="{{ root }}static/js/app.js"></script>
 <script defer src="{{ root }}static/js/nbstore.js"></script>
-{% if accounts %}<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script defer src="{{ root }}static/js/auth.js"></script>{% endif %}
+{% if accounts %}<script defer src="{{ root }}static/js/gauth.js"></script>
+<script defer src="{{ root }}static/js/progress.js"></script>{% endif %}
 {% block head %}{% endblock %}
 </head>
 <body class="{% block bodyclass %}{% endblock %}" data-tab="{% block tab %}{% endblock %}">
