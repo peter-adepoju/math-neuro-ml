@@ -1,37 +1,28 @@
-/* Course project page. The text is not in the public site: it is read from the database (table protected_pages), which
-   returns it only to tutors, the instructor, learners a tutor has given access, or everyone once the project is opened. */
+/* Course project page. The project text is a Google Doc the instructor owns, not content in this repository and not a
+   row in a database. Google decides who may open it: the instructor shares the Doc with a learner to release it, and
+   removes them to close it again. That is a real gate — a static site cannot hide text from the browser that fetched
+   it, so any gate written in JavaScript here would only look like one. */
 (function () {
   "use strict";
   const root = document.getElementById("project-root");
-  const COLAB = /\{\{\s*colab:\s*(https:\/\/colab\.research\.google\.com\/[^\s}]+)\s+([^}]*?)\s*\}\}/g;
-  function render(md) {
-    const mdi = window.markdownit({ html: false, linkify: false, typographer: false });
-    let html = mdi.render(md).replace(COLAB, (_, url, label) =>
-      `<a class="btn btn-colab" href="${url}" target="_blank" rel="noopener">${label || "Open in Colab"}</a>`);
-    html = html.replace(/<table>/g, '<div class="table-scroll"><table>').replace(/<\/table>/g, "</table></div>");
-    return html;
-  }
+  if (!root) return;
+  const M = window.MAMBA || {};
+  const url = M.projectDoc || "";
+
   function start() {
     const A = window.MAMBA_AUTH;
-    if (!A) return;
-    A.onUser(async (user, me) => {
-      if (!user) {
-        root.innerHTML = `<div class="empty-state"><p>The course project is for learners on the course. Sign in to see it once your tutor has released it.</p>
-          <button class="btn btn-primary" type="button" data-signin>Sign in</button></div>`;
-        return;
-      }
-      const { data, error } = await A.sb.from("protected_pages").select("body, updated_at").eq("slug", "project").maybeSingle();
-      if (error) { root.innerHTML = `<p class="ix-msg no">The project could not be loaded: ${A.esc(error.message)}. Reload the page to try again.</p>`; return; }
-      if (!data) {
-        const staff = me && (me.role === "tutor" || me.role === "instructor");
-        root.innerHTML = staff
-          ? `<div class="empty-state"><p>No project text has been added yet. Add it in Supabase: Table Editor → protected_pages, row <code>project</code>.</p></div>`
-          : `<div class="empty-state"><p>The course project opens later in the course. Your tutor will release it when the time comes, and it will appear here.</p></div>`;
-        return;
-      }
-      const go = () => { root.innerHTML = render(data.body); if (window.MAMBA_renderMath) window.MAMBA_renderMath(root); };
-      if (window.markdownit) go(); else window.addEventListener("load", go, { once: true });
-    });
+    const esc = A ? A.esc : (s => String(s ?? ""));
+    if (!url) {
+      root.innerHTML = `<div class="empty-state"><p>The course project opens later in the course. Your tutor will tell you when.</p></div>`;
+      return;
+    }
+    const panel = staff => `<p>The project brief, the starter notebooks and the marking scheme are in a Google Doc kept by the course instructor.</p>
+      <p><a class="btn btn-primary" href="${esc(url)}" target="_blank" rel="noopener">Open the course project</a></p>
+      <p class="muted">If Google says you do not have access, the project has not been released to you yet. Use <strong>Request access</strong> on that page, or ask your tutor.</p>
+      ${staff ? `<p class="muted">You are signed in as staff: release the project by sharing that Doc with a learner in Drive, and close it again by removing them.</p>` : ""}`;
+
+    if (!A || !A.enabled) { root.innerHTML = panel(false); return; }
+    A.onUser(user => { root.innerHTML = panel(!!user && A.isStaff()); });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

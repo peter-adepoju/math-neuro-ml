@@ -1,38 +1,51 @@
 ---
 title: "Privacy"
-summary: "What the course website stores when you create an account, who can see it, and how to have it removed."
+summary: "The course keeps no database. What the site stores in your own Google Drive, who can see it, and how to remove it."
 ---
 
-You can read every lesson without an account. This page applies only if you create one.
+You can read every lesson without an account. This page applies only if you sign in.
 
-## What is stored
+## There is no course database
 
-When you create an account, the site stores:
+The course website is a set of static files. It has no server of its own and no database. Everything the site keeps for you is a **file in your own Google Drive**, which you own and can read, copy or delete at any time:
 
-- **Your name and email address.** You give these when you sign up, or Google shares them if you choose "Continue with Google". Nothing else from your Google account is requested.
-- **The lessons you mark as complete**, with the date of each.
-- **Your answers to the self-check questions:** whether your first and most recent answers were correct, how many attempts you made, and when.
-- **Marks entered by your tutors** for exercises and the project, with any comment they add.
+- A folder called **MAMBA notebook**, created the first time you sign in.
+- **MAMBA progress.json** in that folder: the lessons you have marked as complete, and your self-check answers — whether your first and most recent answers were correct, how many attempts you made, and when.
+- One **Google Doc and one Word file per notebook page**, if you switch on the Drive copy in your notebook.
 
-Passwords are handled by the sign-in service and are never visible to the course team.
+Your name and email address are not stored anywhere by the course. The site reads them from Google each time you sign in, to show who is signed in and to label the file it makes for you.
+
+## Signing in
+
+Sign-in is with Google, using the same account you use for Colab. The course never sees or handles a password: Google does the sign-in and hands the site a key that lasts about an hour.
+
+The site asks Google for the narrowest useful permission, called `drive.file`. It lets the site see **only the files it created for you** — the MAMBA folder and its contents. It cannot list, read or change anything else in your Drive, and it cannot see your Drive at all when you are not using the site.
 
 ## Who can see it
 
-You can see all of your own records on the **My progress and scores** page. The course instructor and tutors can see every learner's records so that they can follow progress and enter marks. Other learners cannot see your records.
+By default, nobody but you. The files are in your Drive, under your Google account.
 
-Your records are not sold, shared for advertising, or used for anything other than running this course.
+Your tutor sees your progress only if you press **Send my progress to my tutor** on the *My progress and scores* page. That shares one file — MAMBA progress.json — with the course tutor's Google account, giving them read and write access to that single file so they can record marks in it. Nothing else in your Drive is shared. You can stop sharing from the same page, or from Drive itself, whenever you like.
+
+Other learners are never given access to your files, and the course has no way to read them unless you share them.
+
+A tutor who marks your work keeps their own record of the marks they entered, in their own Drive. That is the copy the course treats as authoritative, since a file in your Drive is one you are able to edit.
 
 ## Where it is kept
 
-Account records are stored with [Supabase](https://supabase.com), a hosted database service. The website itself is hosted by GitHub Pages, and some of its scripts are delivered by the jsDelivr network. Like most web hosts, these services may keep short-lived technical logs, such as IP addresses, to run and protect their systems.
+In Google Drive, under your own Google account, subject to [Google's privacy policy](https://policies.google.com/privacy). The website itself is hosted by GitHub Pages, and some of its scripts and fonts are delivered by the jsDelivr and Google Fonts networks. Like most web hosts, these services may keep short-lived technical logs, such as IP addresses, to run and protect their systems. None of them receives your course records.
 
-The site uses your browser's local storage to keep you signed in and, if you are not signed in, to remember the lessons you have marked as complete on that device. It does not use advertising or tracking cookies.
+The site uses your browser's local storage to remember who is signed in, to keep a working copy of your notebook and progress so it still works offline, and — if you are not signed in — to remember the lessons you have marked as complete on that device. It does not use advertising or tracking cookies.
 
-Opening a notebook in Google Colab takes you to Google's service, which has its own [privacy policy](https://policies.google.com/privacy).
+Opening a notebook in Google Colab takes you to Google's service, which has its own privacy policy, linked above.
 
 ## Removing your data
 
-To have your account and all its records deleted, email the course creator, Peter Adepoju, at [petera@aims.ac.za](mailto:petera@aims.ac.za). Deleting an account removes your profile, progress, self-check answers and marks.
+You do not need to ask anyone. Open Google Drive, delete the **MAMBA notebook** folder, and empty your bin: the record is gone, because there is no other copy. To withdraw a tutor's access without deleting anything, use **Stop sharing with my tutor** on the *My progress and scores* page.
+
+To have the tutor's own record of your marks deleted as well, email the course creator, Peter Adepoju, at [petera@aims.ac.za](mailto:petera@aims.ac.za).
+
+You can also remove the site's access to your Drive entirely from your [Google account permissions](https://myaccount.google.com/permissions). The files stay; the site simply cannot reach them again until you sign in anew.
 
 ## Changes
 

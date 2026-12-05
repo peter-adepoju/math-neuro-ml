@@ -2,13 +2,12 @@
 {% block title %}Course project | MAMBA{% endblock %}
 {% block tab %}project{% endblock %}
 {% block head %}<meta name="robots" content="noindex">
-<script defer src="https://cdn.jsdelivr.net/npm/markdown-it@14.1.0/dist/markdown-it.min.js"></script>
 <script defer src="{{ root }}static/js/project.js"></script>{% endblock %}
 {% block body %}
 <main id="content" class="page">
   <header class="page-head"><h1>Course project</h1></header>
   <article class="prose" id="project-root">
-    {% if accounts %}<p class="muted">Loading…</p>{% else %}<div class="empty-state"><p>The course project opens later in the course. Your tutor will tell you when.</p></div>{% endif %}
+    <div class="empty-state"><p>The course project opens later in the course. Your tutor will tell you when.</p></div>
   </article>
 </main>
 {% endblock %}

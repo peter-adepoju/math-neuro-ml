@@ -53,7 +53,8 @@ self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
-  if (url.hostname.endsWith("supabase.co")) return;                 // accounts: always live
+  // sign-in and Drive are always live and never cached (note: NOT fonts.googleapis.com, which is cached below)
+  if (url.hostname === "accounts.google.com" || url.hostname === "www.googleapis.com") return;
   if (url.hostname === "cdn.jsdelivr.net" || url.hostname === "fonts.gstatic.com") { e.respondWith(cacheFirst(req)); return; }
   if (url.hostname === "fonts.googleapis.com") { e.respondWith(staleWhileRevalidate(req)); return; }
   if (url.origin !== location.origin) return;

@@ -1,5 +1,6 @@
-/* MAMBA notebook: where the notebook's pages are kept (this device's IndexedDB, and the learner's account when signed in),
-   and the clean-up that turns lesson content into notebook content. Loaded on every page so a lesson can add to it. */
+/* MAMBA notebook: where the notebook's pages are kept (this device's IndexedDB, and the learner's own Google Drive
+   when they connect it), and the clean-up that turns lesson content into notebook content. Loaded on every page so a
+   lesson can add to it. No page ever leaves the learner's device except to their own Drive. */
 (function () {
   "use strict";
   const M = window.MAMBA || {};
@@ -173,55 +174,18 @@
   }
   const esc = s => String(s ?? "").replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
 
-  /* ---------- the learner's account: last change wins, page by page ---------- */
-  let pushTimer = null, syncing = null, syncState = "local", tableMissing = false;
+  /* ---------- where pages are kept ---------- */
+  /* This device's IndexedDB is the working copy. The learner's own Google Drive is the copy that follows them to
+     another device: nbdrive.js writes every page there as a Google Doc and a Word file. There is no course database,
+     so nothing here talks to a server; "dirty" simply marks a page nbdrive.js has yet to upload. */
+  let syncState = "local";
   const syncListeners = [];
   function setSync(s) { syncState = s; syncListeners.forEach(f => f(s)); }
-  function schedulePush() { clearTimeout(pushTimer); pushTimer = setTimeout(() => sync(), 2500); }
-  const auth = () => window.MAMBA_AUTH;
-  let currentUser = null;
-  function watchAuth() {
-    if (!auth()) return false;
-    auth().onUser(u => { currentUser = u; if (u) sync(); else setSync("local"); });
-    return true;
-  }
-  if (!watchAuth()) document.addEventListener("DOMContentLoaded", () => { if (!watchAuth()) setTimeout(watchAuth, 1500); });
-
-  async function sync() {
-    if (!currentUser || tableMissing || !auth()) return;
-    if (syncing) return syncing;
-    syncing = (async () => {
-      const sb = auth().sb;
-      setSync("syncing");
-      try {
-        const { data: meta, error } = await sb.from("notebook_pages").select("id, updated_at").eq("user_id", currentUser.id);
-        if (error) { if (/notebook_pages/.test(error.message) || error.code === "42P01" || error.code === "PGRST205") tableMissing = true; throw error; }
-        const local = await all(true), byId = new Map(local.map(p => [p.id, p]));
-        const pull = meta.filter(r => { const l = byId.get(r.id); return !l || (!l.dirty && new Date(r.updated_at) > new Date(l.updated)) || (l.dirty && new Date(r.updated_at) > new Date(l.updated)); }).map(r => r.id);
-        for (let i = 0; i < pull.length; i += 20) {
-          const { data, error: e2 } = await sb.from("notebook_pages").select("*").eq("user_id", currentUser.id).in("id", pull.slice(i, i + 20));
-          if (e2) throw e2;
-          for (const r of data) {
-            await put({ id: r.id, title: r.title, html: r.html, lesson: r.lesson_slug, sort: r.sort, deleted: r.deleted, created: r.created_at, updated: r.updated_at, dirty: false }, { remote: true, from: "sync" });
-          }
-        }
-        const remote = new Map(meta.map(r => [r.id, r.updated_at]));
-        const push = (await all(true)).filter(p => p.dirty && (!remote.has(p.id) || new Date(p.updated) >= new Date(remote.get(p.id))));
-        for (const p of push) {
-          const { error: e3 } = await sb.from("notebook_pages").upsert({ user_id: currentUser.id, id: p.id, title: p.title, html: p.html || "", lesson_slug: p.lesson,
-            sort: p.sort || 0, deleted: !!p.deleted, created_at: p.created, updated_at: p.updated }, { onConflict: "user_id,id" });
-          if (e3) throw e3;
-          const fresh = await get(p.id);
-          if (fresh && fresh.updated === p.updated) await put(Object.assign(fresh, { dirty: false }), { remote: true, quiet: true });
-        }
-        setSync("synced");
-      } catch (e) { console.warn("notebook not synced", e && e.message); setSync(tableMissing ? "local" : "error"); }
-      finally { syncing = null; }
-    })();
-    return syncing;
-  }
-  window.addEventListener("online", () => sync());
+  function schedulePush() { if (window.MAMBA_drive) window.MAMBA_drive.schedule(); }
+  function sync() { return window.MAMBA_drive ? window.MAMBA_drive.run() : Promise.resolve(); }
+  document.addEventListener("nb:drive-state", e => setSync(e.detail || "local"));
 
   window.MAMBA_NB = { all, get, put, create, remove, addClip, clean, shrink, blobToDataUrl, expandTex, sync, uid,
-    onChange: f => listeners.push(f), onSync: f => { syncListeners.push(f); f(syncState); }, signedIn: () => !!currentUser };
+    onChange: f => listeners.push(f), onSync: f => { syncListeners.push(f); f(syncState); },
+    signedIn: () => !!(window.MAMBA_AUTH && window.MAMBA_AUTH.user) };
 })();

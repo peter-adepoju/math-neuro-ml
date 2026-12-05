@@ -19,9 +19,8 @@ OUT = os.path.join(HERE, "_build")
 REPO_ROOT = os.path.dirname(HERE)
 
 C = yaml.safe_load(open(os.path.join(HERE, "course.yaml")))
-C["supabase"] = C.get("supabase") or {}
-if os.environ.get("MAMBA_SUPABASE_URL"):            # for local testing against another project
-    C["supabase"] = {"url": os.environ["MAMBA_SUPABASE_URL"], "anon_key": os.environ.get("MAMBA_SUPABASE_KEY", "")}
+if os.environ.get("MAMBA_GOOGLE_CLIENT_ID"):        # for local testing against another OAuth client
+    C["google_client_id"] = os.environ["MAMBA_GOOGLE_CLIENT_ID"]
 PARTS = {p["id"]: p for p in C["parts"]}
 for i, p in enumerate(C["parts"]):
     p["number"] = i + 1
@@ -173,7 +172,8 @@ def build():
     # NB: figure SVGs are inlined in the lesson pages, but we also publish the raw
     # .svg files so they can be embedded elsewhere (e.g. the ACNEI classroom).
     env = Environment(loader=FileSystemLoader(os.path.join(HERE, "templates")), autoescape=False)
-    accounts = bool((C.get("supabase") or {}).get("url") and (C.get("supabase") or {}).get("anon_key"))
+    # Accounts are Google accounts, and every record a learner makes is a file in that learner's own Drive.
+    accounts = bool(C.get("google_client_id"))
     quiz_counts = {}
     for l in C["lessons"]:
         if l["ready"]:
@@ -207,7 +207,7 @@ def build():
         search.append({"t": f"Lesson {l['n']}: {l['title']}", "u": l["url"], "p": PARTS[l["part"]]["title"],
                        "h": [t for _, _, t in toc], "x": plain(content)[:20000]})
 
-    for name in ["account", "dashboard", "project"]:      # project: text comes from the database after sign-in
+    for name in ["account", "dashboard", "project"]:      # project: the brief is a Google Doc the instructor shares
         open(os.path.join(OUT, f"{name}.html"), "w").write(env.get_template(f"{name}.html").render(**common, root=""))
     for name in ["index", "resources", "privacy"]:
         extra = {}
@@ -238,7 +238,10 @@ def build():
         adir = os.path.join(OUT, "assets", l["slug"])
         if os.path.isdir(adir):
             offline += [f"assets/{l['slug']}/{f}" for f in sorted(os.listdir(adir)) if not f.endswith(".svg")]
-    offline += ["static/js/ix/lib.js", "notebook.html", "static/js/notebook.js", "static/js/nbstore.js", "static/js/nbdrive.js", "static/js/clip.js", "resources.html", "privacy.html", "project.html", "account.html", "static/search.json"]
+    offline += ["static/js/ix/lib.js", "notebook.html", "static/js/notebook.js", "static/js/nbstore.js", "static/js/nbdrive.js",
+                "static/js/clip.js", "resources.html", "privacy.html", "project.html", "account.html", "static/search.json"]
+    if accounts:
+        offline += ["static/js/gauth.js", "static/js/progress.js"]
     kx = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/"       # the maths renderer and its fonts, so formulas show offline
     offline += [kx + "katex.min.css", kx + "katex.min.js", "https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"]
     offline += [kx + "fonts/KaTeX_" + f + ".woff2" for f in ("AMS-Regular Caligraphic-Bold Caligraphic-Regular Fraktur-Bold Fraktur-Regular "

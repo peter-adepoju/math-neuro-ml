@@ -4,7 +4,7 @@
 <script defer src="{{ root }}static/js/dashboard.js"></script>{% endblock %}
 {% block body %}
 <main id="content" class="page data-page wide">
-  <header class="page-head"><h1>Instructor dashboard</h1><p class="lesson-summary">Learners' progress, self-check scores and marks. Visible only to tutors and the instructor.</p></header>
+  <header class="page-head"><h1>Instructor dashboard</h1><p class="lesson-summary">The progress, self-check scores and marks of the learners who have sent you their records. Nothing is read from a learner's Drive unless they share it.</p></header>
   <div id="dash-root"><p class="muted">Loading…</p></div>
   {% if not accounts %}<p>Accounts are not switched on for this course yet.</p>{% endif %}
 </main>
