@@ -12,8 +12,6 @@ summary: "Neural population states, feature space, length, direction and basis: 
 - How a recording through time becomes a trajectory of vectors
 :::
 
-**Before you start.** This reading is the mathematical companion to the Lesson 1 teaching notebook. The notebook lets you run each idea; this page explains why it is true, and the interactive figures let you play with it. You need nothing beyond school algebra, coordinates on a graph and Pythagoras' theorem. Boxes headed *Why it is true* hold short derivations: you can skip them on a first read.
-
 | Symbol | Meaning |
 |---|---|
 | $a,\ c,\ \alpha$ | scalars: single numbers (plain letters) |
@@ -550,8 +548,6 @@ The **exercise notebook** continues with real data: population vectors of neuron
 - A recording through time is a `(T, n)` array whose rows trace a trajectory; steps, speed, path length and displacement are all differences and norms.
 
 ## Exercises
-
-These pen-and-paper exercises complement the coding exercises in the exercise notebook. Try each one before opening its answer.
 
 ::: exercise
 Give the dimension of each vector, and say what one coordinate represents:

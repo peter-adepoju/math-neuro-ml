@@ -11,8 +11,6 @@ summary: "Learning one step at a time: the gradient-descent update, the learning
 - How a learning rate chosen from the curvature at the start makes a real neuron's Poisson fit cycle or diverge, and how SGD behaves on real spike counts
 :::
 
-**Before you start.** This reading is the mathematical companion to the Lesson 12 teaching notebook. You need Lesson 9 (derivatives and the linear approximation), Lesson 11 (critical points, curvature, Taylor approximation, convexity and Newton's method), and basic averages and variances. Boxes headed *Why it is true* hold short derivations: you can skip them on a first read.
-
 | Symbol | Meaning |
 |---|---|
 | $\theta_k$ | the parameter after $k$ steps; $\theta_0$ is the initial value |
@@ -231,8 +229,6 @@ One neuron; a one-parameter model with the offset fixed; the neuron was chosen o
 - On a real neuron, learning rates above the stability limit at the minimum produced 2-cycles, 3-cycles and divergence, even though they were safe at the start; SGD noise matched the noise-floor formula, and batch size 1 was very noisy because per-bin gradients are heavy-tailed.
 
 ## Exercises
-
-These are pen-and-paper exercises that complement the coding exercises in the exercise notebook. Try each one before opening the answer.
 
 ::: exercise
 Take three gradient-descent steps on $L(\theta)=(\theta-1)^2$ from $\theta_0=5$ with $\eta=0.25$. By what factor does the error shrink per step?

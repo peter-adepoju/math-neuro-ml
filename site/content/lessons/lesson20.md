@@ -10,8 +10,6 @@ summary: "How sure are we? Standard errors, bias and mean squared error, confide
 - Evaluate a decoder across all thresholds with ROC curves and AUC, and separate discrimination from calibration
 :::
 
-**Before you start.** This reading is the mathematical companion to the Lesson 20 teaching notebook. You need Lesson 17 (expectation, variance, covariance, the variance of a sum), Lesson 18 (binomial, Poisson, the CLT) and Lesson 19 (calibration, the naive-Bayes decoder). Boxes headed *Why it is true* hold short derivations: you can skip them on a first read.
-
 | Symbol | Meaning |
 |---|---|
 | $\theta$, $\hat\theta$ | a true quantity and its estimate from data |
@@ -196,8 +194,6 @@ Resampling the same test trials for both decoders (a **paired** bootstrap) cance
 - AUC $=P(s_1>s_0)$: rank-based, free of the base rate, blind to calibration.
 
 ## Exercises
-
-These are pen-and-paper exercises that complement the coding exercises in the exercise notebook. Try each one before opening the answer.
 
 ::: exercise
 Spike counts have SD 4. What is the SE of the mean count from 25 trials? From 100?

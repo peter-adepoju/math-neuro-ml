@@ -10,8 +10,6 @@ summary: "Reasoning backwards from data: Bayes' rule and its normaliser, odds an
 - Choose actions by minimising expected loss, derive cost-dependent thresholds, and check calibration
 :::
 
-**Before you start.** This reading is the mathematical companion to the Lesson 19 teaching notebook. You need Lesson 16 (conditional probability, the law of total probability, confusion matrices), Lesson 18 (binomial and Poisson models, likelihood) and Lesson 8 (the sigmoid). Boxes headed *Why it is true* hold short derivations: you can skip them on a first read.
-
 | Symbol | Meaning |
 |---|---|
 | $P(H)$, $P(D\mid H)$, $P(H\mid D)$ | prior, likelihood, posterior |
@@ -164,8 +162,6 @@ A posterior is only as good as the generative model. Before using posteriors for
 - Decisions: act if $P(H_1\mid D)>c_{\text{FA}}/(c_{\text{FA}}+c_{\text{miss}})$; this works only if the posteriors are calibrated.
 
 ## Exercises
-
-These are pen-and-paper exercises that complement the coding exercises in the exercise notebook. Try each one before opening the answer.
 
 ::: exercise
 A test has sensitivity 0.8 and specificity 0.95; the prevalence is 5%. Find $P(\text{condition}\mid\text{positive})$.

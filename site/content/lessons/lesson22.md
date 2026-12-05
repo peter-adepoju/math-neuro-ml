@@ -10,8 +10,6 @@ summary: "A neuron that spikes: the passive membrane plus threshold, reset and r
 - Compare an LIF with a recorded neuron and name the assumptions that fail
 :::
 
-**Before you start.** This reading is the mathematical companion to the Lesson 22 teaching notebook. You need Lesson 21 (the membrane equation, exponential approach, Euler), Lesson 17 (the variance of sums, CV and Fano factor) and Lesson 18 (Poisson processes, the CLT). Boxes headed *Why it is true* hold short derivations: you can skip them on a first read.
-
 | Symbol | Meaning (default) |
 |---|---|
 | $E_L$, $\theta$, $V_{\text{reset}}$ | resting potential (−70 mV), threshold (−50 mV), reset (−65 mV) |
@@ -146,8 +144,6 @@ The missing mechanisms are voltage-dependent currents near threshold (which lowe
 - Real neurons adapt and are not passive near threshold; an LIF captures them only phenomenologically.
 
 ## Exercises
-
-These are pen-and-paper exercises that complement the coding exercises in the exercise notebook. Try each one before opening the answer.
 
 ::: exercise
 An LIF has $E_L=-65$ mV, $\theta=-50$ mV and $R_m=250$ MΩ. Find its rheobase.

@@ -13,8 +13,6 @@ summary: "Describing how a neuron responds: functions, variables and parameters,
 - How to describe a real motor-cortex neuron's response to wheel speed, and why its fitted limits cannot all be trusted
 :::
 
-**Before you start.** This reading is the mathematical companion to the Lesson 8 teaching notebook, and the first lesson on calculus. You need vectors and weighted sums (Lessons 1–2), least squares and train/test evaluation (Lesson 5), and the exponential timescales of Lesson 6. Boxes headed *Why it is true* hold short derivations: you can skip them on a first read.
-
 | Symbol | Meaning |
 |---|---|
 | $f: D\to Y$ | a function from the domain $D$ to the codomain $Y$ |
@@ -381,8 +379,6 @@ Test $R^2$ values are modest mainly because single bins are dominated by spiking
 - A mouse motor-cortex neuron is nearly silent at rest and rises steeply with wheel speed, but the data cannot say whether or where it saturates: limits beyond the sampled range reflect the chosen family.
 
 ## Exercises
-
-These are pen-and-paper exercises that complement the coding exercises in the exercise notebook. Try each one before opening the answer.
 
 ::: exercise
 A tuning curve is $r(\theta)=5+20e^{-(\theta-60)^2/(2\cdot15^2)}$ (spikes/s, $\theta$ in degrees). Name each parameter's role among the four transformations, give the range of $r$, and give the rate at the preferred direction and $15^\circ$ away from it.

@@ -12,8 +12,6 @@ summary: "How fast does a response change? The derivative as the limit of secant
 - How fast a real action potential rises, how the step size and noise change the answer, and why spike thresholds depend on how they are defined
 :::
 
-**Before you start.** This reading is the mathematical companion to the Lesson 9 teaching notebook. You need Lesson 8 (functions, limits, continuity and the limits of floating-point arithmetic) and the least-squares fitting of Lesson 5. Boxes headed *Why it is true* hold short derivations: you can skip them on a first read.
-
 | Symbol | Meaning |
 |---|---|
 | $f'(x)$, $\dfrac{df}{dx}$ | the derivative of $f$ at $x$ |
@@ -302,8 +300,6 @@ One cell of undocumented type; the amplifier's filter has already smoothed the f
 - On a real action potential recorded at 20 kHz, the smallest step gives the best $dV/dt$ (truncation dominates); added noise moves the best step, second derivatives amplify noise much more, and threshold definitions disagree by several mV.
 
 ## Exercises
-
-These are pen-and-paper exercises that complement the coding exercises in the exercise notebook. Try each one before opening the answer.
 
 ::: exercise
 From the definition, find the derivative of $f(x)=3x^2-x$ and of $g(x)=\sqrt x$ (multiply by $\frac{\sqrt{x+h}+\sqrt x}{\sqrt{x+h}+\sqrt x}$).

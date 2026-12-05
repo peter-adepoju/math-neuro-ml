@@ -10,8 +10,6 @@ summary: "Equations for change: first-order ODEs and direction fields, equilibri
 - Fit the passive membrane to a recording and test where the model fails
 :::
 
-**Before you start.** This reading is the mathematical companion to the Lesson 21 teaching notebook. You need Lesson 8 (the exponential and logarithm), Lesson 9 (derivatives, finite differences, the linear approximation), Lesson 13 (accumulation) and Lesson 6 (stability in discrete and continuous time). Boxes headed *Why it is true* hold short derivations: you can skip them on a first read.
-
 | Symbol | Meaning (typical unit) |
 |---|---|
 | $x(t)$, $dx/dt=f(x,t)$ | a state and its rate of change |
@@ -167,8 +165,6 @@ The passive model is a **local** description, valid for small deflections around
 - Real neurons are passive only near rest: check linearity, symmetry and sag.
 
 ## Exercises
-
-These are pen-and-paper exercises that complement the coding exercises in the exercise notebook. Try each one before opening the answer.
 
 ::: exercise
 Classify as autonomous or non-autonomous, linear or nonlinear: (a) $dx/dt=-x/\tau+\sin t$; (b) $dr/dt=-r+r^2$; (c) $dV/dt=-(V-E_L)/\tau$.

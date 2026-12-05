@@ -13,8 +13,6 @@ summary: "Recordings, connectivity and the bookkeeping that keeps them honest: m
 - How missing values bias summaries, and how one misaligned label column can silently ruin an analysis
 :::
 
-**Before you start.** This reading is the mathematical companion to the Lesson 3 teaching notebook. You need the vector ideas from Lessons 1 and 2: a vector $\mathbf{v}=(v_1,\dots,v_n)$, its norm $\lVert \mathbf{v} \rVert$, the dot product $\mathbf{u}\cdot\mathbf{v}=\sum_i u_iv_i$ and cosine similarity. Boxes headed *Why it is true* hold short derivations: you can skip them on a first read.
-
 Lessons 1 and 2 worked with one vector, or two, at a time. Real recordings contain hundreds of trials and hundreds of neurons. This lesson is about organising them as a single table of numbers, a **matrix**, and about handling that table correctly. Much of it is bookkeeping, and that is the point: most analysis errors in neuroscience are bookkeeping errors, and they almost never raise an error message. Most examples use small simulated tables, so that every number can be checked by hand; the mini-lab then applies the same steps to a real Neuropixels recording.
 
 | Symbol | Meaning |
@@ -598,8 +596,6 @@ This is one mouse in one session, with contrasts from 0.25 to 1 pooled together 
 - On real data (Steinmetz et al., 2019) the same steps show that primary visual cortex responds to contralateral gratings: metadata on the rows defines the conditions, metadata on the columns separates the brain areas.
 
 ## Exercises
-
-These pen-and-paper exercises complement the coding exercises in the exercise notebook. Try each one before opening its answer.
 
 ::: exercise
 For $\mathbf{M}=\begin{pmatrix}3&0&2\\1&4&5\end{pmatrix}$, give the shape, the entry $m_{23}$, row 2, column 3, and $\mathbf{M}^{\mathsf T}$ with its shape.

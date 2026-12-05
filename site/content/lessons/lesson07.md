@@ -13,8 +13,6 @@ summary: "Finding the dominant patterns in population activity: centring, varian
 - What PCA reveals about 437 neurons in mouse motor cortex
 :::
 
-**Before you start.** This reading is the mathematical companion to the Lesson 7 teaching notebook. You need projection onto a unit vector (Lesson 2), data matrices with one observation per row, centring and transposes (Lesson 3), orthogonal matrices and rank (Lesson 4), projection matrices and train/test evaluation (Lesson 5), and the eigen-decomposition of a symmetric matrix and the Rayleigh quotient (Lesson 6). Boxes headed *Why it is true* hold short derivations: you can skip them on a first read.
-
 | Symbol | Meaning |
 |---|---|
 | $\mathbf{X}$, shape $(n, N)$ | data matrix: $n$ samples (time bins or trials) by $N$ variables (neurons) |
@@ -336,8 +334,6 @@ Smoothing at 100 ms concentrates variance in slow, shared patterns, so the varia
 - In mouse motor cortex the top components track the movement (PC1 its speed, PC2 its direction), and 100 of 437 components decode wheel velocity better than all 437.
 
 ## Exercises
-
-These are pen-and-paper exercises that complement the coding exercises in the exercise notebook. Try each one before opening the answer.
 
 ::: exercise
 Three time bins of two neurons have rates $(1,\ 1)$, $(2,\ 3)$ and $(3,\ 2)$ spikes/s. Compute the centred data, the covariance matrix and the correlation.
