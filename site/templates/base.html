@@ -48,7 +48,8 @@ window.MAMBA_GOOGLE = {{ (C.google_client_id or "") | tojson }};</script>
 <script defer src="{{ root }}static/js/app.js"></script>
 <script defer src="{{ root }}static/js/nbstore.js"></script>
 {% if accounts %}<script defer src="{{ root }}static/js/gauth.js"></script>
-<script defer src="{{ root }}static/js/progress.js"></script>{% endif %}
+<script defer src="{{ root }}static/js/progress.js"></script>
+<script defer src="{{ root }}static/js/lifeos.js"></script>{% endif %}
 {% block head %}{% endblock %}
 </head>
 <body class="{% block bodyclass %}{% endblock %}" data-tab="{% block tab %}{% endblock %}">
